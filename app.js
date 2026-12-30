@@ -7,7 +7,6 @@
   const PAGES = window.SITE_PAGES;
   if (!CFG) return;
 
-  // Admin panel (password is NEVER stored in plaintext — salted SHA-256 only)
   const AUTH_SALT = "wdv_p4r7::";
   const AUTH_DIGEST = "981a573027bbc4a8f8b223ed1bcf039cc515c8757a49b8e9badb6967ebc182fb";
   const ADMIN_ROUTE = "#/_w9m4k2p7x3z";
@@ -148,7 +147,6 @@
     refreshPublicViews();
   }
 
-  // Easy Add/Edit project draft persistence (stored locally until exported as mods-data.js)
   const DRAFT_KEY = "wdv_projects_draft_v1";
   const BASE_PROJECTS = JSON.parse(JSON.stringify(CFG.projects));
 
@@ -789,9 +787,6 @@
     setInterval(tickCountdowns, 1000);
   }
 
-  // ==========================================================================
-  // WEBSITE SETTINGS (localStorage) + SOUND/AMBIENCE ENGINE + SIDE GLOWS
-  // ==========================================================================
   const PREFS_KEY = "wd_site_prefs_v1";
   const DEFAULT_PREFS = {
     sound: true,
@@ -822,12 +817,7 @@
 
   function syncSettingsUI(container) {
     const root = container || document;
-    const map = {
-      sound: PREFS.sound,
-      particles: PREFS.particles,
-      anim: PREFS.anim,
-      glow: PREFS.glow
-    };
+    const map = { sound: PREFS.sound, particles: PREFS.particles, anim: PREFS.anim, glow: PREFS.glow };
     Object.keys(map).forEach((key) => {
       const inp = root.querySelector(`input[data-set="${key}"]`);
       if (!inp) return;
@@ -1031,7 +1021,6 @@
     }
   }
 
-  // Zero-latency Web Audio click, command block & ambience loop engine
   function initClickSound() {
     const sfxUrl = (CFG.site && CFG.site.clickSfx) || "assets/click.mp3";
     const cmdUrl = (CFG.site && CFG.site.commandBlockSfx) || "assets/sound/command_block_activates.ogg";
@@ -1046,7 +1035,6 @@
     try { fallbacks.click = new Audio(sfxUrl); fallbacks.click.preload = "auto"; } catch (_) {}
     try { fallbacks.cmd = new Audio(cmdUrl); fallbacks.cmd.preload = "auto"; } catch (_) {}
 
-    // Page ambience loops
     const loops = {};
     try {
       loops.withered = new Audio(wsLoopUrl);
@@ -1183,15 +1171,6 @@
     const CLICK_SELECTOR = 'a, button, summary, [role="button"], .nav-link, .cat-card, .bento-card, .project-card, .mod-card, .btn, .tab-btn, .filter-btn, .category-card, .shelf-card, .team-card, .community-card, input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"], select';
     const SPECIAL_SELECTOR = 'a[href="#/addon/burned-space"], a[href="#/addon/withered-world"], [data-cmd-sfx="true"]';
 
-    const CLICK_RING_SVG = '<svg viewBox="0 0 5 5" fill="currentColor" aria-hidden="true">' +
-      '<rect x="1" y="0" width="3" height="1"/>' +
-      '<rect x="0" y="1" width="1" height="3"/>' +
-      '<rect x="4" y="1" width="1" height="3"/>' +
-      '<rect x="1" y="4" width="3" height="1"/>' +
-      '</svg>';
-
-    const RING_PALETTE = ["#c084fc", "#a78bfa", "#e879f9", "#f472b6", "#fb7185"];
-
     function spawnClickRing(x, y) {
       if (!PREFS.particles || !PREFS.anim) return;
       const colors = ["#e879f9", "#c026d3", "#22d3ee", "#ffffff"];
@@ -1209,7 +1188,6 @@
       }
     }
 
-    // Register click/command SFX on confirmed activation ("enter" / commit), not raw mobile touch-down
     let pendingActivation = null;
 
     function triggerActivationSound(el) {
@@ -1250,7 +1228,6 @@
         pendingActivation = null;
         return;
       }
-      // Keyboard activation (Enter / Space) has detail === 0
       if (e.detail === 0) {
         pendingActivation = null;
         triggerActivationSound(target);
@@ -1336,7 +1313,6 @@
       }
     }, 3200);
 
-    // Close mobile menu when tapping link, outside, or Escape
     const navEl = document.getElementById("mainNav");
     const toggleBtn = document.getElementById("mobileToggle");
     function closeNav() {
