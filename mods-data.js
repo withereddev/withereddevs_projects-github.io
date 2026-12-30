@@ -353,7 +353,7 @@ window.SITE_CONFIG = {
         },
         {
           "label": "Tainted_x",
-          "url": "https://www.youtube.com/@Tainted_X1"
+          "url": "https://www.youtube.com/@RedstarX1"
         },
         {
           "label": "AbdoYT",
