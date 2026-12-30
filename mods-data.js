@@ -154,14 +154,14 @@ window.SITE_CONFIG = {
         "targetDate": ""
       },
       "notice": "Notice: V2 is still under developpment, so try out V1 while waiting for V2, also check out the V2 sneak peeks!",
-      "shortDesc": "Add-on created by WitheredDevs \u2014 custom, accurate to MCSM & Netflix MCSM Wither Storm on Minecraft Bedrock!",
+      "shortDesc": "Add-on created by WitheredDevs for custom, accurate to MCSM & Netflix MCSM Wither Storm on Minecraft Bedrock!",
       "fullDesc": "Withered World - Wither Storm Add-On is made for people who want to experience a custom Wither Storm accurate to MCSM and Netflix MCSM on Minecraft Bedrock!",
       "credits": [
-        "Coders: Abdo, Mobel, WitherWorks, T4iller and RodiaRock",
+        "Coders: Abdo, Mobel, WitherWorks and RodiaRock",
         "Animator: RodiaRock",
         "Modelers: RodiaRock, Abdo and WitherWorks",
         "Texture creators: Abdo and RodiaRock",
-        "Builders: WithereddudeMC, RodiaRock and Abdo"
+        "Builders: RodiaRock and Abdo"
       ],
       "downloads": [
         {
@@ -348,11 +348,11 @@ window.SITE_CONFIG = {
           "url": "https://www.youtube.com/@subzero2.00"
         },
         {
-          "label": "Antimo&Welles",
+          "label": "Antimo & Welles",
           "url": "https://www.youtube.com/@AntimoWelles"
         },
         {
-          "label": "Tainted_x",
+          "label": "Redstar_X",
           "url": "https://www.youtube.com/@RedstarX1"
         },
         {
