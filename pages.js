@@ -59,7 +59,6 @@ window.SITE_PAGES = (function () {
       </section>`;
   }
 
-  // 1. ADD-ON / COMMUNITY ADD-ON PAGE
   function renderAddonPage(root, project, CFG, helpers) {
     const badges = `
       <span class="addon-pill ${project.status === "In Development" ? "addon-pill--warn" : ""}">${esc(project.version)}</span>
@@ -207,7 +206,6 @@ window.SITE_PAGES = (function () {
     helpers.tickCountdowns();
   }
 
-  // 2. MAPS PAGE
   function renderMapsPage(root, CFG, helpers) {
     const mp = CFG.mapsPage;
     root.innerHTML = `
@@ -244,7 +242,6 @@ window.SITE_PAGES = (function () {
     `;
   }
 
-  // 3. RULES & COPYRIGHT PAGE
   function renderRulesPage(root, CFG, helpers) {
     const rp = CFG.rulesPage;
     root.innerHTML = `
@@ -280,7 +277,6 @@ window.SITE_PAGES = (function () {
     `;
   }
 
-  // 4. ADMIN PANEL
   function renderAdminPage(root, CFG, helpers) {
     const hiddenPageSet = helpers.getHiddenPageIds();
     const addons = CFG.projects.filter((p) => p.category === "addon" || p.category === "community");
@@ -306,7 +302,6 @@ window.SITE_PAGES = (function () {
           </div>
           <div id="admExportMsg" style="margin:-14px 0 18px;font-size:.88rem;color:#86efac;"></div>
 
-          <!-- EASY ADD / EDIT PROJECT BUILDER -->
           <div class="panel-card" style="margin-bottom:24px;">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
               <h2 style="margin:0;">Easy Add / Edit Add-On or Project</h2>
@@ -508,7 +503,6 @@ window.SITE_PAGES = (function () {
 
     loadCdForm();
 
-    // --- Easy Add / Edit Project & Config Export Handlers ---
     const exportMsg = root.querySelector("#admExportMsg");
     const editSel = root.querySelector("#admEditSelect");
     const pTitle = root.querySelector("#admPTitle");
@@ -747,7 +741,6 @@ window.SITE_PAGES = (function () {
     clearProjForm();
   }
 
-  // 5. MOBEL TURQUOISE SPECIAL PAGE (with endless falling add-on icon rain!)
   function renderMobelPage(root, CFG, helpers) {
     const fc = CFG.featuredCreator;
     const drops = Array.from({ length: 28 }, (_, i) => {
