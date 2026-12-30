@@ -1473,7 +1473,13 @@ img, video, iframe, table {
   min-width: 0;
 }
 h1, h2, h3, p, li, a {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+.team-name {
+  text-align: center;
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 @media (max-width: 960px) {
   .featured-duo {
