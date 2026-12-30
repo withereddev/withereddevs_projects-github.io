@@ -110,7 +110,7 @@ window.SITE_PAGES = (function () {
                 .map(
                   (url, i) => `
                 <div class="panel-card">
-                  <h2>Showcase Video ${(project.youtubeEmbeds || []).length > 1 ? i + 1 : ""}</h2>
+                  <h2>${project.id === "withered-world" ? (i === 0 ? "Release Video" : `Release Video ${i + 1}`) : `Showcase Video ${(project.youtubeEmbeds || []).length > 1 ? i + 1 : ""}`}</h2>
                   <div class="video-embed-box">
                     <iframe
                       src="${esc(url)}"
