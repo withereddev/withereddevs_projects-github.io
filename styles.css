@@ -1823,7 +1823,7 @@ body:not(.pref-no-anim) .site-header {
   .main-nav.is-open > :nth-child(6) { animation-delay: 0.25s; }
 }
 
-/* Burned Space RGB card border hover animation */
+/* Burned Space RGB card border & glow hover animation */
 .bento-grid > .mod-card:has(a[href$="/burned-space"]) {
   position: relative;
 }
@@ -1832,23 +1832,35 @@ body:not(.pref-no-anim) .site-header {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  border: 2px solid transparent;
+  border: 3px solid transparent;
   opacity: 0;
+  z-index: 3;
   transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.mod-card:has(a[href$="/burned-space"]):hover {
+.bento-grid > .mod-card:has(a[href$="/burned-space"]):hover,
+.bento-grid > .mod-card:has(a[href$="/burned-space"]):focus-within {
   background: #260d24;
-  border-color: transparent;
+  border-color: #e11d48;
+  animation: burnedCardGlow 3.6s ease-in-out infinite;
 }
-.mod-card:has(a[href$="/burned-space"]):hover::after {
+.bento-grid > .mod-card:has(a[href$="/burned-space"]):hover::after,
+.bento-grid > .mod-card:has(a[href$="/burned-space"]):focus-within::after {
   opacity: 1;
-  animation: burnedCardRgb 4.5s ease-in-out infinite;
+  animation: burnedCardBorder 3.6s ease-in-out infinite;
 }
-@keyframes burnedCardRgb {
-  0% { border-color: #d6245a; box-shadow: 0 14px 40px rgba(214, 36, 90, 0.62), 0 0 26px rgba(214, 36, 90, 0.42); }
-  33% { border-color: #e619ff; box-shadow: 0 14px 40px rgba(230, 25, 255, 0.62), 0 0 26px rgba(230, 25, 255, 0.42); }
-  66% { border-color: #22d3ee; box-shadow: 0 14px 40px rgba(34, 211, 238, 0.55), 0 0 26px rgba(34, 211, 238, 0.36); }
-  100% { border-color: #d6245a; box-shadow: 0 14px 40px rgba(214, 36, 90, 0.62), 0 0 26px rgba(214, 36, 90, 0.42); }
+@keyframes burnedCardBorder {
+  0%, 100% { border-color: #ff2e63; }
+  50% { border-color: #e619ff; }
+}
+@keyframes burnedCardGlow {
+  0%, 100% {
+    border-color: #ff2e63;
+    box-shadow: 0 16px 46px rgba(255, 46, 99, 0.72), 0 0 34px rgba(255, 46, 99, 0.55);
+  }
+  50% {
+    border-color: #e619ff;
+    box-shadow: 0 16px 46px rgba(230, 25, 255, 0.72), 0 0 34px rgba(230, 25, 255, 0.55);
+  }
 }
 
 /* Withered World hover glow + V2 In dev badge */
@@ -1869,18 +1881,33 @@ body:not(.pref-no-anim) .site-header {
 }
 
 /* Per-project side glow tint overrides */
-@property --burned-glow {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #d6245a;
+@keyframes burnedSideGlowShift {
+  0%, 100% {
+    background: linear-gradient(90deg, rgba(255, 46, 99, 0.62) 0%, rgba(255, 46, 99, 0) 100%);
+  }
+  50% {
+    background: linear-gradient(90deg, rgba(230, 25, 255, 0.62) 0%, rgba(230, 25, 255, 0) 100%);
+  }
 }
-#pageView:has(.theme-pink) {
-  --overlay: var(--burned-glow, #d6245a);
-  animation: burnedSideRgb 6.5s ease-in-out infinite;
+@keyframes burnedSideGlowShiftRight {
+  0%, 100% {
+    background: linear-gradient(270deg, rgba(255, 46, 99, 0.62) 0%, rgba(255, 46, 99, 0) 100%);
+  }
+  50% {
+    background: linear-gradient(270deg, rgba(230, 25, 255, 0.62) 0%, rgba(230, 25, 255, 0) 100%);
+  }
 }
-@keyframes burnedSideRgb {
-  0%, 100% { --burned-glow: #d6245a; }
-  45%, 55% { --burned-glow: #e619ff; }
+body:not(.pref-no-glow) #pageView:has(.theme-pink)::before {
+  background-color: transparent !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  animation: burnedSideGlowShift 4.2s ease-in-out infinite, sidePulse 2.4s ease-in-out infinite !important;
+}
+body:not(.pref-no-glow) #pageView:has(.theme-pink)::after {
+  background-color: transparent !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  animation: burnedSideGlowShiftRight 4.2s ease-in-out infinite, sidePulse 2.4s ease-in-out infinite !important;
 }
 #pageView:has(.theme-purple) { --overlay: #8b2fd0; }
 #pageView:has(.theme-midnight),
