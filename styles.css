@@ -150,8 +150,10 @@ button, input, select, textarea { font-family: inherit; }
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
 }
 .header-inner {
-  width: min(var(--container-max), calc(100% - 32px));
-  margin-inline: auto;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 18px;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -196,7 +198,7 @@ button, input, select, textarea { font-family: inherit; }
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-inline: 0 auto 0 0;
+  margin: 0;
   padding: 4px;
   background: rgba(255, 255, 255, 0.04);
   border: 2px solid var(--line);
@@ -230,6 +232,7 @@ button, input, select, textarea { font-family: inherit; }
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-left: auto;
   flex-shrink: 0;
 }
 .nav-search {
