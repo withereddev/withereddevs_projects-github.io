@@ -184,7 +184,7 @@ window.SITE_PAGES = (function () {
                             (d) => `<a class="px-btn ${esc(d.style || "px-btn--cyan")}" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.label)} ${helpers.ICONS.ext}</a>`
                           )
                           .join("")
-                      : `<span class="px-btn px-btn--ghost" style="cursor:default;opacity:.88;">Not released yet</span>`
+                      : `<span class="px-btn px-btn--ghost" style="cursor:default;opacity:.88;">Coming soon..</span>`
                   }
                   <a class="px-btn px-btn--plum" href="#/rules">Rules &amp; Copyright ›</a>
                 </div>
