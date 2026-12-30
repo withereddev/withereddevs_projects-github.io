@@ -335,7 +335,7 @@ window.SITE_CONFIG = {
         "targetDate": ""
       },
       "notice": "Warning: this Add-on is in bugged state on the latest versions, so wait for a hotfix from the creator!",
-      "shortDesc": "Add-on by The Withered Studio \u2014 ported version of MCSM Recreation 0.3.5 for the latest MCBE/MCPE.",
+      "shortDesc": "Add-on by The Withered Studio — ported version of MCSM Recreation 0.3.5 for the latest MCBE/MCPE.",
       "fullDesc": "A fan-made recreation of Minecraft: Story Mode, originally created by the Recreation Team and inspired by Telltale's Minecraft: Story Mode (2015). This HotFix is currently being updated by Subzero2.00.",
       "credits": [
         "Original addon: Recreation Team",
@@ -388,7 +388,7 @@ window.SITE_CONFIG = {
       "accent": "#468840",
       "image": "assets/orig/maps-bg.jpg",
       "heroBg": "assets/orig/maps-bg.jpg",
-      "shortDesc": "Endercon Modified maps for Minecraft Bedrock \u2014 download V1 or V1.5.",
+      "shortDesc": "Endercon Modified maps for Minecraft Bedrock — download V1 or V1.5.",
       "fullDesc": "MCSM Map Modify V1 and V1.5 (.mcworld) maps by WitheredDevs.",
       "tags": [
         "Map",
@@ -449,8 +449,8 @@ window.SITE_CONFIG = {
   "featuredCreator": {
     "route": "#/mobel",
     "name": "Mobel",
-    "subtitle": "Owner of Witherzilla Storm \u2022 The one who made this website",
-    "bio": "Creator of CWSMBP \u2022 Witherzilla Storm, Bedrock Creator Tools, and the developer who designed and built this website.",
+    "subtitle": "Owner of Witherzilla Storm • The one who made this website",
+    "bio": "Creator of CWSMBP • Witherzilla Storm, Bedrock Creator Tools, and the developer who designed and built this website.",
     "avatar": "assets/team-mobel.png",
     "rainIcon": "assets/mobel-addon-icon.png",
     "websiteUrl": "https://withereddevs.github.io/mobels-addons.github.io/",
