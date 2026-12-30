@@ -1209,16 +1209,64 @@
       }
     }
 
+    // Register click/command SFX on confirmed activation ("enter" / commit), not raw mobile touch-down
+    let pendingActivation = null;
+
+    function triggerActivationSound(el) {
+      if (!el || el.disabled) return;
+      if (!buffers.click || !buffers.cmd) loadBuffer();
+      const isSpecial = Boolean(el.closest && el.closest(SPECIAL_SELECTOR));
+      playSound(isSpecial ? "cmd" : "click");
+      setTimeout(updateAmbience, 50);
+    }
+
     document.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       spawnClickRing(e.clientX, e.clientY);
       if (!buffers.click || !buffers.cmd) loadBuffer();
       const target = e.target && e.target.closest ? e.target.closest(CLICK_SELECTOR) : null;
-      if (!target || target.disabled) return;
-      const isSpecial = Boolean(e.target && e.target.closest && e.target.closest(SPECIAL_SELECTOR));
-      playSound(isSpecial ? "cmd" : "click");
-      // Retry ambience playback on first user gesture if autoplay was blocked
+      if (target && !target.disabled) {
+        pendingActivation = { el: target, x: e.clientX, y: e.clientY, pointerType: e.pointerType };
+      } else {
+        pendingActivation = null;
+      }
       setTimeout(updateAmbience, 50);
+    }, true);
+
+    document.addEventListener("pointermove", (e) => {
+      if (!pendingActivation) return;
+      if (Math.hypot(e.clientX - pendingActivation.x, e.clientY - pendingActivation.y) > 14) {
+        pendingActivation = null;
+      }
+    }, true);
+
+    document.addEventListener("pointercancel", () => {
+      pendingActivation = null;
+    }, true);
+
+    document.addEventListener("click", (e) => {
+      const target = e.target && e.target.closest ? e.target.closest(CLICK_SELECTOR) : null;
+      if (!target || target.disabled) {
+        pendingActivation = null;
+        return;
+      }
+      // Keyboard activation (Enter / Space) has detail === 0
+      if (e.detail === 0) {
+        pendingActivation = null;
+        triggerActivationSound(target);
+        return;
+      }
+      if (pendingActivation && (target === pendingActivation.el || pendingActivation.el.contains(target) || target.contains(pendingActivation.el))) {
+        pendingActivation = null;
+        triggerActivationSound(target);
+      }
+    }, true);
+
+    document.addEventListener("change", (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('input[type="checkbox"], input[type="radio"], select') : null;
+      if (!target || target.disabled) return;
+      pendingActivation = null;
+      triggerActivationSound(target);
     }, true);
 
     window.__playUiClick = playClick;
