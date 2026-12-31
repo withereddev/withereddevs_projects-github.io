@@ -797,7 +797,9 @@
     volBurned: 50,
     particles: true,
     anim: true,
-    glow: true
+    glow: true,
+    menuSide: true,
+    sideClosed: false
   };
   let PREFS = Object.assign({}, DEFAULT_PREFS);
   try {
@@ -818,6 +820,9 @@
   function syncSettingsUI(container) {
     const root = container || document;
     const map = { sound: PREFS.sound, particles: PREFS.particles, anim: PREFS.anim, glow: PREFS.glow };
+    root.querySelectorAll("[data-menu]").forEach((b) => {
+      b.setAttribute("aria-pressed", String((b.getAttribute("data-menu") === "side") === PREFS.menuSide));
+    });
     Object.keys(map).forEach((key) => {
       const inp = root.querySelector(`input[data-set="${key}"]`);
       if (!inp) return;
@@ -847,6 +852,23 @@
     document.body.classList.toggle("pref-no-particles", !PREFS.particles);
     document.body.classList.toggle("pref-no-anim", !PREFS.anim);
     document.body.classList.toggle("pref-no-glow", !PREFS.glow);
+    document.documentElement.classList.toggle("menu-side", PREFS.menuSide);
+    document.documentElement.classList.toggle("side-closed", PREFS.sideClosed);
+    let burger = document.getElementById("sideToggle");
+    if (!burger) {
+      burger = document.createElement("button");
+      burger.type = "button";
+      burger.id = "sideToggle";
+      burger.innerHTML = "<span></span><span></span><span></span>";
+      burger.addEventListener("click", () => {
+        PREFS.sideClosed = !PREFS.sideClosed;
+        savePrefs();
+        applyPrefs();
+      });
+      document.body.appendChild(burger);
+    }
+    burger.setAttribute("aria-expanded", String(!PREFS.sideClosed));
+    burger.setAttribute("aria-label", PREFS.sideClosed ? "Open sidebar" : "Close sidebar");
     if (typeof window.__updateAmbience === "function") window.__updateAmbience();
   }
 
@@ -936,6 +958,14 @@
                   <span class="wd-switch-state" aria-hidden="true">${PREFS.glow ? "ON" : "OFF"}</span>
                 </span>
               </label>
+
+              <div class="settings-row menu-choice">
+                <span><strong>Menu position</strong><small>Where Home, Projects and the other tabs appear (wide screens)</small></span>
+                <span class="menu-choice-buttons" role="group" aria-label="Menu position">
+                  <button type="button" data-menu="top" aria-pressed="${!PREFS.menuSide}">Top</button>
+                  <button type="button" data-menu="side" aria-pressed="${PREFS.menuSide}">Side</button>
+                </span>
+              </div>
             </div>
             <div class="settings-actions" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;">
               <button type="button" class="px-btn px-btn--green px-btn--sm" id="saveSettingsBtn"><span>Save Changes</span></button>
@@ -958,6 +988,15 @@
           if (sc) sc.classList.toggle("is-disabled", !inp.checked);
         }
         savePrefs();
+        applyPrefs();
+      });
+    });
+
+    container.querySelectorAll("[data-menu]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        PREFS.menuSide = btn.getAttribute("data-menu") === "side";
+        savePrefs();
+        syncSettingsUI(container);
         applyPrefs();
       });
     });

@@ -1,8 +1,3 @@
-/**
- * ============================================================================
- *  WITHEREDDEVS | PROJECTS — SUBPAGES & ADMIN PANEL ENGINE (pages.js)
- * ============================================================================
- */
 window.SITE_PAGES = (function () {
   "use strict";
   const _wdSig = [77, 111, 98, 101, 108].map((c) => String.fromCharCode(c)).join("");
