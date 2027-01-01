@@ -202,7 +202,7 @@ window.SITE_CONFIG = {
         "assets/orig/add-ons-img-2.1.png"
       ],
       "youtubeEmbeds": [
-        "https://www.youtube.com/embed/El98YGleoUs"
+        "https://youtu.be/fradJYTcD_o?si=VSZeEiLnfYkeKiet"
       ],
       "upcomingUpdate": {
         "enabled": false,
